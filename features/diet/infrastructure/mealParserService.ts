@@ -8,6 +8,7 @@ import {
   KnownFood,
   MAX_MEAL_TEXT_LENGTH,
   ParsedMeals,
+  modelParsedMealsSchema,
   parsedMealsSchema,
   reconcileWithKnownFoods,
   withCleanAliases,
@@ -61,6 +62,6 @@ export async function parseMealText(text: string): Promise<ParsedMeals> {
     })
   )
 
-  const parsed = parsedMealsSchema.parse(JSON.parse(response.text ?? ""))
+  const parsed = modelParsedMealsSchema.parse(JSON.parse(response.text ?? ""))
   return withCleanAliases(reconcileWithKnownFoods(parsed, knownFoods))
 }

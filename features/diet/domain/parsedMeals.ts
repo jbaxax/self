@@ -24,6 +24,19 @@ export const parsedMealsSchema = z.object({
   ),
 })
 
+const modelParsedFoodSchema = parsedFoodSchema.extend({
+  calories: z.number().positive(),
+})
+
+export const modelParsedMealsSchema = z.object({
+  meals: z.array(
+    z.object({
+      meal_type: z.enum(MEAL_TYPE_NAMES),
+      items: z.array(modelParsedFoodSchema),
+    })
+  ),
+})
+
 export type ParsedFood = z.infer<typeof parsedFoodSchema>
 export type ParsedMeals = z.infer<typeof parsedMealsSchema>
 
